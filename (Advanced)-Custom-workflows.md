@@ -52,7 +52,7 @@ These are the nodes the newly generated nodes will be chained to. In order to he
 
 * One image loader for each different image (counting from unit 0 up to 9): example if there's two different images in the whole set (let's say, selected image for unit 0 and 1, and an imported image from unit two). This would give us `ControlNetImageLoader+0` for selected image and `ControlNetImageLoader+1` for imported image (counting here is 0 based).
 * One controlnet model loader for each different model, following the same behaviour as with images. `ControlNetLoader+0`, `ControlNetLoader+1`...
-* Each preprocessor id is the preprocessor type + the unit it's being applied to. Example: `LineArt+0` for unit 0 with linear preprocessor.
+* Each preprocessor id is the preprocessor type + the unit it's being applied to. Example: `LineArt+0` for unit 0 with lineart preprocessor.
 * There is one `ControlnetApplyAdvanced` for each active unit. Id for unit 1 would be `ControlnetApplyAdvanced+1`
 
 ### Importing workflows from ComyUI
