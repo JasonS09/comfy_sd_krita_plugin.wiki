@@ -74,3 +74,7 @@ Users can also import workflows directly from ComfyUI in API format thanks to [b
 * Run this prompt.
 * Now in te plugin, go to workflow tab -> Import Workflow -> Look for the workflow in ComfyUI's outputs directory
 * Your custom built workflow is ready to be run or injected to the plugin. You can manually edit it if needed. (i.e for img2img, you'll want to use a `LoadBase64Image` with \<\<SelectedImage\>\> as input image. See [Custom workflow image settings](https://github.com/JasonS09/comfy_sd_krita_plugin/wiki/(Advanced)-Custom-workflows#custom-workflow-image-settings)).
+
+### Updating injected workflow with your current settings in Krita
+
+An useful way to instantly update your current workflow (for editing or debugging), is to inject your custom workflow, set your settings in the plugin, and then press "get workflow" with custom workflow enabled (injected) in the mode you're working on. This will generate a new workflow which is going to be the updated version of your original imported workflow + your ComfyUI SD plugin settings.
