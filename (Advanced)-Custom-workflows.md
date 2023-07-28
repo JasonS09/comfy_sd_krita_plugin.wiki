@@ -53,7 +53,9 @@ For LoRAs to work with injected workflow:
 * There is another `ClipTextEncode` (or another node that receives a CLIP) with an id of "7"
 * There is one `KSampler` (or another node that receives a MODEL) with id of "3" 
 
-These are the nodes the newly generated nodes will be chained to. For the last three requirements, you can alternatively use "\<\<LastLoadedLora\>\>" placeholder as input for nodes that can receive MODEL or CLIP and that way skip the ids requirement. "\<\<LastLoadedLora\>\>" is a placeholder that you can use to reference the last LoRA's id in the chain. In case you want a node that outputs CLIP to be connected to the first LoRA in the chain, you must set its id to "ClipSetLastLayer" as its the id that the LoRA expects by default. In order to help you with the creation of custom workflows, [here is a list of node ids that the plugin uses by default](https://github.com/JasonS09/comfy_sd_krita_plugin/blob/ComfyUI-implementation/frontends/krita/krita_comfy/defaults.py#L50). Can be useful information.
+These are the nodes the newly generated nodes will be chained to. For the last three requirements, you can alternatively use "\<\<LastLoadedLora\>\>" placeholder as input for nodes that can receive MODEL or CLIP and that way skip the ids requirement. "\<\<LastLoadedLora\>\>" is a placeholder that you can use to reference the last LoRA's id in the chain. 
+
+In case you want a node that outputs CLIP to be connected to the first LoRA in the chain, you must set its id to "ClipSetLastLayer" as its the id that the LoRA expects by default. In order to help you with the creation of custom workflows, [here is a list of node ids that the plugin uses by default](https://github.com/JasonS09/comfy_sd_krita_plugin/blob/ComfyUI-implementation/frontends/krita/krita_comfy/defaults.py#L50). Can be useful information.
 
 ### Importing workflows from ComyUI
 
