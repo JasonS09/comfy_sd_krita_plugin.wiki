@@ -2,7 +2,7 @@
 
 ![Screenshot 2023-07-27 202001](https://github.com/JasonS09/comfy_sd_krita_plugin/assets/47617351/a8af9813-6b1f-4bf3-bfad-fc127c4aa06e)
 
-This is a non-user friendly tab that allow users with knowledge on how ComfyUI works, to run and inject their custom workflow on each process. However, if you don't understand much of these things, don't worry! There is an interesting option that we will discuss later.
+This is a non-user friendly tab that allow users to run and inject their custom workflow on each process. However, if you don't understand much of these things, don't worry! There is an interesting option that we will discuss later in [importing workflows from ComfyUI](https://github.com/JasonS09/comfy_sd_krita_plugin/wiki/(Advanced)-Custom-workflows#importing-workflows-from-comyui) section.
 
 #### Running custom workflows
 
@@ -21,8 +21,8 @@ When running the workflow, that data will be restored to the node, meaning that 
 
 However, users are presented more options to load image data (case sensitive!):
 
-\<\<SelectedImage\>\> Will load the current selected image instead of the stored image in the workflow at the moment of running it.
-\<\<CurrentLayerAsMask\>\> This is for inpaint workflows only (workflow to: inpaint selected). This will set the selected contents of the current active layer as the inpaint mask.
+* \<\<SelectedImage\>\> Will load the current selected image instead of the stored image in the workflow at the moment of running it.
+* \<\<CurrentLayerAsMask\>\> This is for inpaint workflows only (workflow to: inpaint selected). This will set the selected contents of the current active layer as the inpaint mask.
 
 **A note on this:** inpainting workflows behave differently. When you get the workflow from the inpaint tab, the current layer will be stored as mask, and the rest of the image will be the input image. For inpainting purposes, this is the kind of workflow you'll want. \<\<CurrentLayerAsMask\>\> setting is only enabled for inpainting workflows. For the rest of the modes (txt2img, img2img and upscale), it will be replaced by \<\<SelectedImage\>\>, meaning that, if you attempt to inpaint with them, the mask will become the alpha channel (or whatever channel you choose in the mask loader node).
 
@@ -67,4 +67,4 @@ Users can also import workflows directly from ComfyUI in API format thanks to [b
 
 * Run this prompt.
 * Now in te plugin, go to workflow tab -> Import Workflow -> Look for the workflow in ComfyUI's outputs directory
-* Your custom built workflow is ready to be run or injected to the plugin. You can manually edit it if needed. (i.e for img2img, you'll want to use a `LoadBase64Image` with \<\<SelectedImage\>\> as input image)
+* Your custom built workflow is ready to be run or injected to the plugin. You can manually edit it if needed. (i.e for img2img, you'll want to use a `LoadBase64Image` with \<\<SelectedImage\>\> as input image. See [Custom workflow image settings](https://github.com/JasonS09/comfy_sd_krita_plugin/wiki/(Advanced)-Custom-workflows#custom-workflow-image-settings)).
