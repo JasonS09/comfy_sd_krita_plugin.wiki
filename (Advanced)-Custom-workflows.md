@@ -61,7 +61,7 @@ These are the nodes the newly generated nodes will be chained to. For the last t
 
 In case you want a node that outputs CLIP to be connected to the first LoRA in the chain, you must set its id to "ClipSetLastLayer" as its the id that the LoRA expects by default. In order to help you with the creation of custom workflows, [here is a list of node ids that the plugin uses by default](https://github.com/JasonS09/comfy_sd_krita_plugin/blob/ComfyUI-implementation/frontends/krita/krita_comfy/defaults.py#L50). Can be useful information.
 
-### Importing workflows from ComyUI
+### Importing workflows from ComfyUI
 
 Users can also import workflows directly from ComfyUI in API format thanks to [bmad4ever's GetPrompt node](https://github.com/bmad4ever/ComfyUI-Bmad-Custom-Nodes/blob/main/custom_nodes/ComfyUI-Bmad-Custom-Nodes/api_nodes.py#L563). It's present in my dependency nodes repo, meaning that if you have installed this plugin correctly, you'll be able to use it in ComfyUI. The steps are the following.
 
