@@ -38,22 +38,22 @@ The difference of running the custom workflow this way, is that, even though you
 
 * Change the settings to those in the UI (will be applied to the KSampler with an id of "3" and clip text encoders of id "6" and "7" for positive and negative prompt respectivelly).
 * Load enabled controlnet units with all the specified settings in the controlnet tab (depending on how the custom workflow is structured, might deactivate those alredy present).
-* Load LoRAs found in prompt (depending on how the custom workflow is structured, might deactivate those alredy present).
+* Load LoRAs found in prompt (depending on how the custom workflow is structured, might deactivate those already present).
 
-For controlnet and LoRAs to work with injected workflows, make sure your custom workflow fulfills the following **requirements**:
+For controlnet with injected workflows, make sure your custom workflow fulfills the following **requirements**:
 
 * There is one `KSampler` with id of "3"
 * There is one `ClipTextEncode` with an id of "6"
 * There is another `ClipTextEncode` with an id of "7"
 
-These are the nodes the newly generated nodes will be chained to. In order to help you with the creation of custom workflows, [here is a list of node ids that the plugin uses by default](https://github.com/JasonS09/comfy_sd_krita_plugin/blob/ComfyUI-implementation/frontends/krita/krita_comfy/defaults.py#L50). Can be useful information.
+For LoRAs to work with injected workflow:
 
-**Note:** `LoraLoader` node will include a number identifying the number of the node in the chain. So lora 1 will have an id of `LoraLoader+1` (1 based). For controlnet nodes:
+* There is a `CheckpointLoaderSimple` (or another node that outputs a MODEL) with an id of "4"
+* There is one `ClipTextEncode` with an id of "6" OR another node that receives "\<\<LastLoadedLora\>\>" as input id.
+* There is another `ClipTextEncode` with an id of "7" OR another node that receives "\<\<LastLoadedLora\>\>" as input id.
+* There is one `KSampler` with id of "3" OR another node that receives "\<\<LastLoadedLora\>\>" as input id.
 
-* One image loader for each different image (counting from unit 0 up to 9): example if there's two different images in the whole set (let's say, selected image for unit 0 and 1, and an imported image from unit two). This would give us `ControlNetImageLoader+0` for selected image and `ControlNetImageLoader+1` for imported image (counting here is 0 based).
-* One controlnet model loader for each different model, following the same behaviour as with images. `ControlNetLoader+0`, `ControlNetLoader+1`...
-* Each preprocessor id is the preprocessor type + the unit it's being applied to. Example: `LineArt+0` for unit 0 with lineart preprocessor.
-* There is one `ControlnetApplyAdvanced` for each active unit. Id for unit 1 would be `ControlnetApplyAdvanced+1`
+These are the nodes the newly generated nodes will be chained to. "\<\<LastLoadedLora\>\>" is a placeholder that you can use to reference the last LoRA's id in the chain. Additionally, to connect a model loader to the first LoRA in the chain, set its id to "4". In case you want a node that outputs CLIP to be connected to the first LoRA in the chain, you must set its id to "ClipSetLastLayer" as its the id that the LoRA expects by default. In order to help you with the creation of custom workflows, [here is a list of node ids that the plugin uses by default](https://github.com/JasonS09/comfy_sd_krita_plugin/blob/ComfyUI-implementation/frontends/krita/krita_comfy/defaults.py#L50). Can be useful information.
 
 ### Importing workflows from ComyUI
 
