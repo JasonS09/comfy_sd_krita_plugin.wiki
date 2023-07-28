@@ -1,6 +1,6 @@
 ### Inpainting
 
-You can use the inpainting tab to perform an img2img-like operation in the selected area, with the difference you're able to mask those parts you want to change while leaving the rest of the image intact. Inpainting is better for this than img2img because, while you can select the area to apply img2img to, inpainting also takes into account the context of the selection. For inpaining to work:
+You can use the inpainting tab to perform an img2img-like operation in the selected area, with the difference you're able to mask those parts you want to change while leaving the rest of the image intact. Inpainting is better for this than img2img because, while you can select the area to apply img2img to, inpainting also takes into account the context in the selection. For inpaining to work:
 
 * Select an area of the canvas to become the input image.
 * Create a new layer (name doesn't matter).
