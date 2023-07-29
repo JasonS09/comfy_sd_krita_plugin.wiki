@@ -36,7 +36,7 @@ You'll see this checkbox appear on each of txt2img, img2img, inpainting, and ups
 
 The difference of running the custom workflow this way, is that, even though you've loaded a custom workflow, plugin will dynamically be able to:
 
-* Change the settings to those in the UI (will be applied to the KSampler with an id of "3" and clip text encoders of id "6" and "7" for positive and negative prompt respectivelly).
+* Change the settings to those in the UI (will be applied to the KSampler with an id of "3" and clip text encoders of id "6" and "7" for positive and negative prompt respectivelly). Additionally, you're be able to use \<\<Prompt\>\> and \<\<NegativePrompt\>\> placeholders to be replaced by the prompt and negative prompt wherever they are present in the workflow.
 * Load enabled controlnet units with all the specified settings in the controlnet tab (depending on how the custom workflow is structured, might deactivate those alredy present).
 * Load LoRAs found in prompt (depending on how the custom workflow is structured, might deactivate those already present).
 
@@ -78,3 +78,14 @@ Users can also import workflows directly from ComfyUI in API format thanks to [b
 ### Updating injected workflow with your current settings in Krita
 
 An useful way to instantly update your current workflow (for editing or debugging), is to inject your custom workflow, set your settings in the plugin, and then press "get workflow" with custom workflow enabled (injected) in the mode you're working on. This will generate a new workflow which is going to be the updated version of your original imported workflow + your ComfyUI SD plugin settings.
+
+### Placeholders
+
+Placeholders are special strings you can use in your injected workflow that will be replaced by the corresponding data in your plugin settings at runtime. Make sure to write them between "" as when formatting, Json expects a string. As for now, we have 5 different placeholders that you can use, and have already been mentioned in this page:
+
+* "\<\<PrunedImageData\>\>" will load the image data that was present in the input the moment you got the workflow from the "Get workflow" button. This placeholder can only be used in `LoadBase64Image` and `LoadBase64ImageMask` nodes.
+* "\<\<SelectedImage\>\>" will load the data of the selected image in the canvas, base64 encoded. Can only be used in `LoadBase64Image` and `LoadBase64ImageMask` nodes.
+* "\<\<CurrentLayerAsMask\>\>" will load the selected contents of the current active layer as a mask. Should only be used with `LoadBase64ImageMask` node, and is only available for inpainting workflows.
+* "\<\<LastLoadedLora\>\>" wherever this placeholder is found in the workflow, will be replaced by the id of the last `LoadLora` node in the generated workflow. Useful to make custom connections using loras as the input model (knowing that loras will be loaded beforehand).
+* "\<\<Prompt\>\>" placeholder that will be replaced by your prompt. Useful if you want to have more than one `ClipTextEncode` nodes with the same prompt without having to manually edit it in the workflow.
+* "\<\<NegativePrompt\>\>" same as above but with the negative prompt.
