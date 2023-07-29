@@ -53,11 +53,11 @@ For LoRAs to work with injected workflow:
 * There is another `ClipTextEncode` (or another node that receives a CLIP) with an id of "7"
 * There is one `KSampler` (or another node that receives a MODEL) with id of "3" 
 
-These are the nodes the newly generated nodes will be chained to. For the last three requirements, you can alternatively use "\<\<LastLoadedLora\>\>" placeholder as input for nodes that can receive MODEL or CLIP and that way skip the ids requirement:
+These are the nodes the newly generated nodes will be chained to. For the last three requirements, you can alternatively use "\<\<LastLoadedLora|{id-to-fall-back}\>\>" placeholder as input for nodes that can receive MODEL or CLIP and that way skip the ids requirement:
 
-![Screenshot 2023-07-28 065613](https://github.com/JasonS09/comfy_sd_krita_plugin/assets/47617351/a70ec68c-8661-4b34-87b1-30ac23ebe657)
+![Screenshot 2023-07-29 113414](https://github.com/JasonS09/comfy_sd_krita_plugin/assets/47617351/c67e7767-7a43-4bde-b348-5c6a84b0ed10)
 
- "\<\<LastLoadedLora\>\>" is a placeholder that you can use to reference the last LoRA's id in the chain.  
+ "\<\<LastLoadedLora|{fallback-id}\>\>" is a placeholder that you can use to reference the last LoRA's id in the chain. In case no LoRA has been loaded, it will use the id you put instead of {fallback-id}.
 
 In case you want a node that outputs CLIP to be connected to the first LoRA in the chain, you must set its id to "ClipSetLastLayer" as its the id that the LoRA expects by default. In order to help you with the creation of custom workflows, [here is a list of node ids that the plugin uses by default](https://github.com/JasonS09/comfy_sd_krita_plugin/blob/ComfyUI-implementation/frontends/krita/krita_comfy/defaults.py#L50). Can be useful information.
 
@@ -86,6 +86,6 @@ Placeholders are special strings you can use in your injected workflow that will
 * "\<\<PrunedImageData\>\>" will load the image data that was present in the input the moment you got the workflow from the "Get workflow" button. This placeholder can only be used in `LoadBase64Image` and `LoadBase64ImageMask` nodes.
 * "\<\<SelectedImage\>\>" will load the data of the selected image in the canvas, base64 encoded. Can only be used in `LoadBase64Image` and `LoadBase64ImageMask` nodes.
 * "\<\<CurrentLayerAsMask\>\>" will load the selected contents of the current active layer as a mask. Should only be used with `LoadBase64ImageMask` node, and is only available for inpainting workflows.
-* "\<\<LastLoadedLora\>\>" wherever this placeholder is found in the workflow, will be replaced by the id of the last `LoadLora` node in the generated workflow. Useful to make custom connections using loras as the input model (knowing that loras will be loaded beforehand).
+* "\<\<LastLoadedLora|{fallback-id}\>\>" wherever this placeholder is found in the workflow, will be replaced by the id of the last `LoadLora` node in the generated workflow. Useful to make custom connections using loras as the input model (knowing that loras will be loaded beforehand). If no LoRA was loaded, it will use the id you put in {fallback-id}. Example, \<\<LastLoadedLora|4\>\> will put a "4" if no LoadLora` was found in the workflow. The original ids of the workflow are intended to be used there.
 * "\<\<Prompt\>\>" placeholder that will be replaced by your prompt. Useful if you want to have more than one `ClipTextEncode` nodes with the same prompt without having to manually edit it in the workflow.
 * "\<\<NegativePrompt\>\>" same as above but with the negative prompt.
