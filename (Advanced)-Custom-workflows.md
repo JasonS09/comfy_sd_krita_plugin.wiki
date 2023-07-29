@@ -81,7 +81,7 @@ An useful way to instantly update your current workflow (for editing or debuggin
 
 ### Placeholders
 
-Placeholders are special strings you can use in your injected workflow that will be replaced by the corresponding data in your plugin settings at runtime. Make sure to write them between "" as when formatting, Json expects a string. As for now, we have 5 different placeholders that you can use, and have already been mentioned in this page:
+Placeholders are special strings you can use in your injected workflow that will be replaced by the corresponding data in your plugin settings at runtime. Make sure to write them between "" as when formatting, Json expects a string. As for now, we have 6 different placeholders that you can use, and have already been mentioned in this page:
 
 * "\<\<PrunedImageData\>\>" will load the image data that was present in the input the moment you got the workflow from the "Get workflow" button. This placeholder can only be used in `LoadBase64Image` and `LoadBase64ImageMask` nodes.
 * "\<\<SelectedImage\>\>" will load the data of the selected image in the canvas, base64 encoded. Can only be used in `LoadBase64Image` and `LoadBase64ImageMask` nodes.
