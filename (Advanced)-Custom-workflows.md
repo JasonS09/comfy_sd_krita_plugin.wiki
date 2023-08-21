@@ -89,3 +89,6 @@ Placeholders are special strings you can use in your injected workflow that will
 * "\<\<LastLoadedLora|{fallback-id}\>\>" wherever this placeholder is found in the workflow, will be replaced by the id of the last `LoadLora` node in the generated workflow. Useful to make custom connections using loras as the input model (knowing that loras will be loaded beforehand). If no LoRA was loaded, it will use the id you put in {fallback-id}. Example, \<\<LastLoadedLora|4\>\> will put a "4" if no `LoadLora` was found in the workflow. The intended use of {fallback-id} is to put the ids that were originally in that input and that way prevent validation errors if no LoRA was loaded.
 * "\<\<Prompt\>\>" placeholder that will be replaced by your prompt. Useful if you want to have more than one `ClipTextEncode` nodes with the same prompt without having to manually edit it in the workflow.
 * "\<\<NegativePrompt\>\>" same as above but with the negative prompt.
+
+### Pre-crafted custom workflows
+You can check some custom workflows ready for injection [here](custom workflows). You can use them as examples of what you can do, or directly inject them if you find them useful.
