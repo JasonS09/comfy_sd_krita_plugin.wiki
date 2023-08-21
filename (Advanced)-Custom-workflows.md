@@ -91,4 +91,4 @@ Placeholders are special strings you can use in your injected workflow that will
 * "\<\<NegativePrompt\>\>" same as above but with the negative prompt.
 
 ### Pre-crafted custom workflows
-You can check some custom workflows ready for injection [here](custom workflows). You can use them as examples of what you can do, or directly inject them if you find them useful.
+You can check some custom workflows ready for injection [here](https://github.com/JasonS09/comfy_sd_krita_plugin/tree/ComfyUI-implementation/workflows). You can use them as examples of what you can do, or directly inject them if you find them useful.
