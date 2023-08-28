@@ -1,7 +1,7 @@
 ### SD Common Options tab
 ![Screenshot 2023-07-27 183856](https://github.com/JasonS09/comfy_sd_krita_plugin/assets/47617351/5730fdc8-989b-45fc-97c3-20dbd165cdac)
 
-This tab will contain the basic common options used for all the modes in this plugin. Here, you can select your model, vae, clip skip, and batch size (only valid for txt2img for now). If `None` is selected as VAE value, the workflow will use the VAE output from your model. There are also other options which are more specific to the plugin.
+This tab will contain the basic common options used for all the modes in this plugin. Here, you can select your model, vae, clip skip, and batch size. If `None` is selected as VAE value, the workflow will use the VAE output from your model. There are also other options which are more specific to the plugin.
 
 #### Base size and max size
 
