@@ -36,7 +36,7 @@ You'll see this checkbox appear on each of txt2img, img2img, inpainting, and ups
 
 The difference of running the custom workflow this way, is that, even though you've loaded a custom workflow, plugin will dynamically be able to:
 
-* Change the settings to those in the UI (will be applied to the KSampler with an id of "3" and clip text encoders of id "6" and "7" for positive and negative prompt respectivelly). Additionally, you're be able to use \<\<Prompt\>\> and \<\<NegativePrompt\>\> placeholders to be replaced by the prompt and negative prompt wherever they are present in the workflow.
+* Change the settings to those in the UI if the node ids match the ones used by the [plugin](https://github.com/JasonS09/comfy_sd_krita_plugin/blob/ComfyUI-implementation/frontends/krita/krita_comfy/defaults.py#L50). Additionally, you're be able to use \<\<Prompt\>\> and \<\<NegativePrompt\>\> placeholders to be replaced by the prompt and negative prompt wherever they are present in the workflow.
 * Load enabled controlnet units with all the specified settings in the controlnet tab (depending on how the custom workflow is structured, might deactivate those alredy present).
 * Load LoRAs found in prompt (depending on how the custom workflow is structured, might deactivate those already present).
 
