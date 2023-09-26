@@ -63,16 +63,14 @@ In case you want a node that outputs CLIP to be connected to the first LoRA in t
 
 ### Importing workflows from ComfyUI
 
-Users can also import workflows directly from ComfyUI in API format thanks to [bmad4ever's GetPrompt node](https://github.com/bmad4ever/ComfyUI-Bmad-Custom-Nodes/blob/main/custom_nodes/ComfyUI-Bmad-Custom-Nodes/api_nodes.py#L563). It's present in my dependency nodes repo, meaning that if you have installed this plugin correctly, you'll be able to use it in ComfyUI. The steps are the following.
+Users can also import workflows directly from ComfyUI in API format. The steps are the following:
 
 * Build your workflow in ComfyUI as you normally would.
-* Add the node in Bmad -> dump -> Get Prompt
-* Select "save to file" in the options node.
+* Go to ComfyUI's settings (gear icon beside the "Queue Size: ") and check enable dev mode options.
+* You can now click on the new _Save (API Format)_ button.
 
-![Screenshot 2023-07-27 214231](https://github.com/JasonS09/comfy_sd_krita_plugin/assets/47617351/1f954e93-1a72-421b-9f01-01a1564e34ad)
+<img width="140" alt="Screenshot 2023-09-26 171706" src="https://github.com/JasonS09/comfy_sd_krita_plugin/assets/47617351/0c35851f-3fb6-4673-8683-bf69ea6859b8">
 
-* Run this prompt.
-* Now in te plugin, go to workflow tab -> Import Workflow -> Look for the workflow in ComfyUI's outputs directory
 * Your custom built workflow is ready to be run or injected to the plugin. You can manually edit it if needed. (i.e for img2img, you'll want to use a `LoadBase64Image` with \<\<SelectedImage\>\> as input image. See [Custom workflow image settings](https://github.com/JasonS09/comfy_sd_krita_plugin/wiki/(Advanced)-Custom-workflows#custom-workflow-image-settings)).
 
 ### Updating injected workflow with your current settings in Krita
